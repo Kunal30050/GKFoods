@@ -1,0 +1,36 @@
+/* Custom styles for traditional Indian theme */
+.hero-gradient {
+  background: linear-gradient(135deg, #D97706 0%, #B45309 50%, #92400E 100%);
+}
+
+.card-shadow {
+  box-shadow: 0 10px 25px rgba(217, 119, 6, 0.1);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #D97706, #B45309);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-traditional {
+  border: 2px solid #D97706;
+  border-radius: 12px;
+}
+
+.btn-traditional {
+  background: linear-gradient(135deg, #D97706, #B45309);
+  transition: all 0.3s ease;
+}
+
+.btn-traditional:hover {
+  background: linear-gradient(135deg, #B45309, #92400E);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(217, 119, 6, 0.3);
+}
+
+.pattern-bg {
+  background-image: radial-gradient(circle at 25% 25%, rgba(217, 119, 6, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 75% 75%, rgba(180, 83, 9, 0.1) 0%, transparent 50%);
+}
