@@ -1,38 +1,30 @@
-import React from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
-import { CartProvider } from './context/CartContext';
-import { AuthProvider } from './context/AuthContext';
-import Header from './components/Header';
-import Footer from './components/Footer';
-import HomePage from './pages/HomePage';
-import MenuPage from './pages/MenuPage';
-import CheckoutPage from './pages/CheckoutPage';
-import AccountPage from './pages/AccountPage';
-import LoginPage from './pages/LoginPage';
+import { useEffect, useState } from 'react';
+import { FiActivity, FiArrowUpRight, FiBell, FiBookOpen, FiCheck, FiChevronDown, FiChevronRight, FiFilter, FiGrid, FiHome, FiLayers, FiMoreHorizontal, FiPlus, FiSearch, FiSettings, FiSliders, FiStar, FiTarget, FiUser, FiUsers, FiZap } from 'react-icons/fi';
 import './App.css';
 
+const deals = [
+  { name:'Cohere', sector:'Enterprise AI', logo:'co', tone:'violet', score:92, gain:'+8.4', signals:['2 ex-DeepMind founders added','+318% GitHub contributor velocity','Three Fortune 500 design partners'], memo:'Enterprise AI is entering its systems-of-record moment. Cohere owns the secure deployment wedge.', round:'Series C · $170M raised', chart:'12,42 28,35 43,40 60,20 76,27 93,5 111,14 124,0' },
+  { name:'Cognition', sector:'AI Agents', logo:'C', tone:'amber', score:88, gain:'+6.1', signals:['DevTool repo forks up 214% this week','Senior infra hiring in San Francisco','Unusual domain acquisition pattern'], memo:'Agentic coding is moving from demo to workflow. The team is building the abstraction layer.', round:'Seed · Est. $40M raised', chart:'12,48 28,41 43,31 60,37 76,22 93,12 111,6 124,0' },
+  { name:'Abridge', sector:'Digital Health', logo:'A', tone:'teal', score:84, gain:'+4.7', signals:['Clinical integration velocity accelerating','8 new health-system job postings','CMS policy tailwind detected'], memo:'Ambient documentation turns clinical attention into a software platform with a deeply embedded workflow.', round:'Series B · $60M raised', chart:'12,46 28,38 43,40 60,30 76,20 93,16 111,5 124,0' },
+  { name:'Supabase', sector:'Developer Tools', logo:'S', tone:'green', score:81, gain:'+3.2', signals:['41k GitHub stars; 9% weekly growth','Three new SDK dependencies trending','Enterprise traffic at 12-month high'], memo:'The open-source backend is becoming the default database decision for AI-native builders.', round:'Series C · $116M raised', chart:'12,54 28,39 43,40 60,28 76,30 93,16 111,8 124,2' }
+];
+function Logo({ deal, big=false }) { return <span className={'logo '+deal.tone+(big?' big':'')}>{deal.logo}</span>; }
 function App() {
-  return (
-    <AuthProvider>
-      <CartProvider>
-        <Router>
-          <div className="min-h-screen bg-orange-50">
-            <Header />
-            <main className="pt-20">
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/menu" element={<MenuPage />} />
-                <Route path="/checkout" element={<CheckoutPage />} />
-                <Route path="/account" element={<AccountPage />} />
-                <Route path="/login" element={<LoginPage />} />
-              </Routes>
-            </main>
-            <Footer />
-          </div>
-        </Router>
-      </CartProvider>
-    </AuthProvider>
-  );
+ const [current, setCurrent] = useState(0); const [command, setCommand] = useState(false); const [filters, setFilters] = useState(false); const [saved, setSaved] = useState(false); const deal = deals[current];
+ useEffect(() => { const keys = e => { if ((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k') {e.preventDefault();setCommand(true);} if(e.key==='Escape') setCommand(false);}; window.addEventListener('keydown',keys); return () => window.removeEventListener('keydown',keys);},[]);
+ return <div className="app">
+  <aside className="sidebar"><div className="brand"><span className="mark"><i/><i/><i/></span>arc<span>.</span></div><button className="workspace"><b>H</b>Horizon Ventures<FiChevronDown/></button><nav><p>WORKSPACE</p><a className="active"><FiHome/>Overview <em>G O</em></a><a><FiActivity/>Signal stream <strong>12</strong></a><a><FiTarget/>Scout lists</a><a><FiBookOpen/>Research</a></nav><nav className="intelligence"><p>INTELLIGENCE</p><a><FiLayers/>Portfolio</a><a><FiStar/>Watchlist</a><a><FiBell/>Alerts <i/></a></nav><div className="user-area"><a><FiSettings/>Settings</a><div className="user"><b>AN</b><span><strong>Alex Nguyen</strong><small>Partner</small></span><FiMoreHorizontal/></div></div></aside>
+  <main><header><div className="crumb">Overview <span>/</span><b>Daily briefing</b></div><div className="actions"><button className="bell"><FiBell/><i/></button><button className="search" onClick={()=>setCommand(true)}><FiSearch/>Search anything <kbd>⌘ K</kbd></button><button className="new"><FiPlus/>New list</button></div></header>
+  <div className="content"><section className="welcome"><div><small><i/> LIVE INTELLIGENCE</small><h1>Good morning, Alex.</h1><p>Thursday, October 24 · Here are the signals worth your attention.</p></div><button className="date"><FiChevronDown/>Oct 24, 2024</button></section>
+  <section className="metrics"><Metric icon={<FiZap/>} kind="violet" title="New high-conviction signals" value="12" foot="↑ 20%" detail="vs. yesterday"/><Metric icon={<FiActivity/>} kind="green" title="Portfolio momentum" value="+18.6%" foot="↑ 4.2%" detail="this week"/><Metric icon={<FiUsers/>} kind="amber" title="Founder moves detected" value="27" foot="Across 8 sectors"/></section>
+  <section className="section-head"><div><h2>Top signals today <b>6</b></h2><p>Ranked by signal strength and investment relevance.</p></div><div><button className="filter" onClick={()=>setFilters(!filters)}><FiFilter/>Filter<FiChevronDown/></button><button className="square"><FiGrid/></button><button className="square dim"><FiSliders/></button></div></section>{filters&&<div className="filter-menu"><button>All sectors <FiCheck/></button><button>Momentum score</button><button>Added today</button></div>}
+  <section className="deal-layout"><div className="deal-list">{deals.map((item,i)=><button className={'deal '+(i===current?'selected':'')} onClick={()=>setCurrent(i)} key={item.name}><span className="rank">0{i+1}</span><Logo deal={item}/><span className="company"><b>{item.name}</b><small>{item.sector}</small></span><span className="moment"><small>Momentum</small><b>{item.score}</b></span><svg viewBox="0 0 124 60"><polyline points={item.chart} fill="none" stroke="currentColor" strokeWidth="2"/></svg><span className="gain">↑ {item.gain}%</span><FiChevronRight/></button>)}<button className="all">View all signals <FiArrowUpRight/></button></div>
+  <article className="detail"><div className="detail-top"><div className="identity"><Logo deal={deal} big/><span><h3>{deal.name}</h3><p>{deal.sector} · <i><FiCheck/></i> Verified</p></span></div><button className="save" onClick={()=>setSaved(!saved)}>{saved?<FiCheck/>:<FiStar/>}{saved?'Saved':'Save'}</button></div><div className="score"><span><small>AI MOMENTUM SCORE</small><b>{deal.score}<i>/100</i></b></span><div className="ring"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="17"/><circle cx="21" cy="21" r="17" strokeDasharray={deal.score+' 100'}/></svg><FiArrowUpRight/></div></div><div className="drivers"><h4><i><FiZap/></i>Signal drivers</h4><ul>{deal.signals.map(x=><li key={x}><span/>{x}</li>)}</ul></div><div className="memo"><h4><i>✦</i> AI investment thesis</h4><p>{deal.memo}</p><button>Read full memo <FiArrowUpRight/></button></div><footer><span>{deal.round}</span><button>Open profile <FiArrowUpRight/></button></footer></article></section>
+  <section className="bottom"><article className="panel"><PanelHead title="Portfolio momentum" text="Aggregate traction across your portfolio." action={<button className="select">Last 30 days <FiChevronDown/></button>}/><div className="chart"><div className="ticks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div><div className="area"><svg viewBox="0 0 600 160" preserveAspectRatio="none"><defs><linearGradient id="gradient" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#a884fa" stopOpacity=".35"/><stop offset="1" stopColor="#a884fa" stopOpacity="0"/></linearGradient></defs><path d="M0 138 C40 125 55 121 80 124 S122 104 150 110 S190 77 220 89 S260 69 290 86 S335 53 360 66 S405 73 430 47 S476 49 500 35 S545 42 600 12 L600 160 L0 160Z" fill="url(#gradient)"/><path d="M0 138 C40 125 55 121 80 124 S122 104 150 110 S190 77 220 89 S260 69 290 86 S335 53 360 66 S405 73 430 47 S476 49 500 35 S545 42 600 12" fill="none" stroke="#a884fa" strokeWidth="2"/></svg><div className="tip"><b>82.4</b><small>Oct 23</small></div></div></div><div className="axis"><span>Sep 24</span><span>Oct 1</span><span>Oct 8</span><span>Oct 15</span><span>Oct 23</span></div></article><article className="panel activity"><PanelHead title="Recent intelligence" text="Fresh events across your network." action={<button className="link">View all <FiArrowUpRight/></button>}/><Event icon={<FiUsers/>} kind="green"><b>Maya Chen</b> joined <b>Thinking Machines Lab</b><small>Founder movement · 18 min ago</small></Event><Event icon={<FiActivity/>} kind="violet"><b>ElevenLabs</b> developer activity increased <b>42%</b><small>GitHub signal · 43 min ago</small></Event><Event icon={<FiBell/>} kind="amber">New competitor detected for <b>Linear</b><small>Market map · 1 hr ago</small></Event></article></section></div></main>
+  {command&&<div className="backdrop" onMouseDown={()=>setCommand(false)}><section className="command" onMouseDown={e=>e.stopPropagation()}><div><FiSearch/><input autoFocus placeholder="Search companies, people, sectors..."/><kbd>ESC</kbd></div><p>QUICK ACTIONS</p><button><FiZap/>Find emerging signals<FiChevronRight/></button><button><FiPlus/>Create a scout list<FiChevronRight/></button><button><FiUser/>Search founder profiles<FiChevronRight/></button></section></div>}
+ </div>;
 }
-
+function Metric({icon,kind,title,value,foot,detail}){return <article className="metric"><i className={kind}>{icon}</i><span><small>{title}</small><b>{value}</b></span><em className={kind==='amber'?'muted':''}>{foot}<small>{detail}</small></em></article>}
+function PanelHead({title,text,action}){return <header className="panel-head"><span><h2>{title}</h2><p>{text}</p></span>{action}</header>}
+function Event({icon,kind,children}){return <div className="event"><i className={kind}>{icon}</i><p>{children}</p></div>}
 export default App;
